@@ -102,12 +102,12 @@ hr{border:0;height:1px;background:var(--line);margin:34px 0}
 .card .meta{font-size:.82rem}
 .card .more{margin-top:auto;padding-top:8px;font-weight:700;font-size:.9rem;color:var(--green)}
 .card:hover .more{letter-spacing:.02em}
-.card:nth-child(6n+1){background:linear-gradient(160deg,#fff 0,var(--peach) 140%)}
-.card:nth-child(6n+2){background:linear-gradient(160deg,#fff 0,var(--mint) 140%)}
-.card:nth-child(6n+3){background:linear-gradient(160deg,#fff 0,var(--lav) 140%)}
-.card:nth-child(6n+4){background:linear-gradient(160deg,#fff 0,var(--butter) 140%)}
-.card:nth-child(6n+5){background:linear-gradient(160deg,#fff 0,var(--sky) 140%)}
-.card:nth-child(6n+6){background:linear-gradient(160deg,#fff 0,var(--rose) 140%)}
+.card:nth-child(6n+1){background:linear-gradient(160deg,#fffdf9 0,var(--peach) 95%)}
+.card:nth-child(6n+2){background:linear-gradient(160deg,#fffdf9 0,var(--mint) 95%)}
+.card:nth-child(6n+3){background:linear-gradient(160deg,#fffdf9 0,var(--lav) 95%)}
+.card:nth-child(6n+4){background:linear-gradient(160deg,#fffdf9 0,var(--butter) 95%)}
+.card:nth-child(6n+5){background:linear-gradient(160deg,#fffdf9 0,var(--sky) 95%)}
+.card:nth-child(6n+6){background:linear-gradient(160deg,#fffdf9 0,var(--rose) 95%)}
 .card.featured{grid-column:1/-1;padding:26px}
 .card.featured h2{font-size:1.5rem}
 .card .new{align-self:flex-start;background:var(--green);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
