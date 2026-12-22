@@ -24,7 +24,7 @@ a:hover{color:var(--accent)}
   background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
   border-bottom:1px solid var(--line)}
 .brand{font:700 1.4rem/1 var(--display);color:var(--navy);text-decoration:none;letter-spacing:-.01em}
-.brand b{color:var(--green);font-weight:700}
+.brand b{color:var(--green);font-weight:700;font-style:italic}
 .top a.go{font-weight:700;font-size:.92rem;text-decoration:none;color:#fff;background:var(--accent);padding:8px 14px;border-radius:99px;
   box-shadow:0 6px 16px -8px rgba(29,58,110,.8);transition:transform .2s,box-shadow .2s}
 .top a.go:hover{transform:translateY(-2px);color:#fff;box-shadow:0 10px 20px -8px rgba(29,58,110,.9);background:var(--accent2)}
