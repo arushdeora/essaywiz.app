@@ -140,10 +140,14 @@ Include every sentence number exactly once.`;
     // stays low: no stock phrases caps it at 25 (50, still "unclear", only if the model is very sure), few phrases at 40.
     // A confident model alone used to be allowed past these caps; that flagged too many honest essays (Oct 2026).
     // The AI essay template (see CONNECTORS) is the one fingerprint strong enough to reach "AI" on its own.
+    // Soft caps (Dec 2026): a hard cap flattened every essay above it to the same number (most humanized and
+    // phrase-free essays showed exactly 25%). Above the cap the score now grows at a fifth of the rate, so each
+    // essay keeps its own number, and without the AI template it still never reaches "AI" (60).
+    const soft = cap => Math.min(59, score <= cap ? score : cap + (score - cap) * 0.2);
     if (st.template) score = Math.max(score, 62);
-    else if (st.phraseHits === 0) score = Math.min(score, modelMean >= 80 ? 50 : 25);
-    else if (st.phraseRate < 0.4) score = Math.min(score, 40);
-    else if (st.phraseRate < 0.6) score = Math.min(score, 55);
+    else if (st.phraseHits === 0) score = soft(modelMean >= 80 ? 50 : 25);
+    else if (st.phraseRate < 0.4) score = soft(40);
+    else if (st.phraseRate < 0.6) score = soft(55);
     // Short texts can't be judged reliably: pull toward a low, neutral value and say so.
     const shortText = st.words < 150;
     if (st.words < 80) score = 0.5 * score + 0.5 * 20;
