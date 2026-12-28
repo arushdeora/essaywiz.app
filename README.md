@@ -61,3 +61,9 @@ Open `training/train_detector.ipynb` in https://colab.research.google.com, choos
 4. In Vercel, add `DETECTOR_URL` (e.g. `https://your-name-second-read-detector.hf.space`) and the same `DETECTOR_KEY`, then redeploy.
 
 The AI Detector then uses **our model** together with Claude. Set `DETECTOR_MODE` = `only` in Vercel to stop using Claude for AI detection completely.
+
+## Blog
+
+New posts live in `blog-src/posts/` as Markdown (`YYYY-MM-DD-slug.md`) with a small header (title, description, lead, date, emoji, short, tool, cta).
+Run `pip install markdown && python3 blog-src/build.py`: it writes `blog/<slug>/index.html`, rebuilds `blog/index.html` and updates the blog lines in `sitemap.xml`.
+Older hand-made posts are listed in `blog-src/catalog.json` and are left as they are. Commit the built files: Vercel serves the repo as is.
