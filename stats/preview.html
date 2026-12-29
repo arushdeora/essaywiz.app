@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>EssayWiz Stats</title>
+<link rel="manifest" href="/stats/manifest.webmanifest">
+<meta name="theme-color" content="#06060c">
+<link rel="apple-touch-icon" href="/stats/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/stats/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EW Stats">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#06060c;--paper:rgba(255,255,255,.045);--ink:#f1f0ff;--muted:#a09cc0;--dim:#6d6a8c;--line:rgba(255,255,255,.085);--soft:rgba(255,255,255,.03);
+  --accent:#8b6cff;--accent2:#22d3ee;--bar:#a48bff;--bar2:#22d3ee;--good:#5eead4;--bad:#fb7185;--gold:#fbbf24;
+  --display:"Space Grotesk","Source Sans 3",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.55 var(--body);min-height:100vh;overflow-x:hidden;background:
+  radial-gradient(1000px 560px at 85% -15%,rgba(139,108,255,.30),transparent 60%),
+  radial-gradient(800px 520px at -15% 25%,rgba(34,211,238,.14),transparent 60%),
+  radial-gradient(900px 600px at 50% 125%,rgba(236,72,153,.12),transparent 60%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
+.top{min-height:62px;background:rgba(6,6,12,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) clamp(16px,3vw,28px) 0;position:sticky;top:0;z-index:5}
+.brand{font:700 1.3rem var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.03em}
+.brand i{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bff7ea;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.3);padding:5px 12px;border-radius:99px}
+.live i{width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 0 0 rgba(94,234,212,.7);animation:pulse 2s infinite}
+.live.off{color:var(--muted);background:var(--soft);border-color:var(--line)}.live.off i{background:#5b5878;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.7)}70%{box-shadow:0 0 0 10px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:clamp(24px,4vw,40px) clamp(16px,3vw,28px) calc(60px + env(safe-area-inset-bottom))}
+h1{font:700 clamp(2.1rem,5.5vw,3.6rem)/1.02 var(--display);margin:0 0 10px;letter-spacing:-.045em;color:#fff}
+h1 i{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;background:linear-gradient(90deg,#c4b5fd,#67e8f9 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:.92rem}
+h2{font:700 .76rem var(--body);margin:0 0 14px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.card h2{color:var(--ink);font:700 1.05rem var(--display);letter-spacing:-.01em;text-transform:none}
+.card h2::after{display:none}
+.bar-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:rgba(255,255,255,.04);padding:3px;backdrop-filter:blur(10px)}
+.seg button{font:600 .86rem var(--body);border:0;background:none;padding:7px 15px;cursor:pointer;color:var(--muted);border-radius:99px;transition:background .25s,color .25s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:linear-gradient(90deg,#7c5cff,#a855f7);color:#fff;box-shadow:0 6px 20px -6px rgba(139,108,255,.9)}
+.today{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px;margin-bottom:30px}
+.today .tile{min-height:170px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.12)}
+.today .tile:nth-child(1){background:linear-gradient(145deg,rgba(124,92,255,.55),rgba(168,85,247,.25) 55%,rgba(6,6,12,.4));box-shadow:0 30px 60px -30px rgba(124,92,255,.8)}
+.today .tile:nth-child(2){background:linear-gradient(145deg,rgba(34,211,238,.38),rgba(6,6,12,.4));box-shadow:0 30px 60px -30px rgba(34,211,238,.6)}
+.today .tile:nth-child(3){background:linear-gradient(145deg,rgba(94,234,212,.32),rgba(6,6,12,.4));box-shadow:0 30px 60px -30px rgba(94,234,212,.55)}
+.today .tile:nth-child(4){background:linear-gradient(145deg,rgba(236,72,153,.34),rgba(6,6,12,.4));box-shadow:0 30px 60px -30px rgba(236,72,153,.55)}
+.today .tile::before{display:none}
+.today .tile .k,.today .tile .n{color:rgba(255,255,255,.8)}
+.today .tile .v,.today .tile.pos .v{color:#fff;text-shadow:none;font-size:clamp(2.4rem,5vw,3.6rem)}
+.today .tile:nth-child(1) .v{font-size:clamp(3rem,7vw,4.8rem)}
+.install{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);color:#fde68a;border-radius:16px;padding:12px 16px;margin-bottom:18px;font-size:.92rem}
+#gbtn{margin-top:12px;min-height:44px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.tile{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:18px;animation:rise .7s cubic-bezier(.2,.7,.2,1) both;transition:transform .3s,border-color .3s,box-shadow .3s;backdrop-filter:blur(14px)}
+.tile:hover{transform:translateY(-3px);border-color:rgba(196,181,253,.45);box-shadow:0 20px 40px -24px rgba(139,108,255,.6)}
+.tile::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,var(--c,rgba(139,108,255,.18)),transparent 35%)}
+.tiles .tile:nth-child(6n+1){--c:rgba(139,108,255,.2)}.tiles .tile:nth-child(6n+2){--c:rgba(34,211,238,.16)}.tiles .tile:nth-child(6n+3){--c:rgba(244,114,182,.16)}
+.tiles .tile:nth-child(6n+4){--c:rgba(251,191,36,.14)}.tiles .tile:nth-child(6n+5){--c:rgba(94,234,212,.15)}.tiles .tile:nth-child(6n+6){--c:rgba(96,165,250,.16)}
+.tiles .tile:nth-child(2){animation-delay:.04s}.tiles .tile:nth-child(3){animation-delay:.08s}.tiles .tile:nth-child(4){animation-delay:.12s}.tiles .tile:nth-child(5){animation-delay:.16s}.tiles .tile:nth-child(6){animation-delay:.2s}.tiles .tile:nth-child(n+7){animation-delay:.24s}
+.tile .k{position:relative;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tile .v{position:relative;font:700 2rem/1.05 var(--display);margin:10px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.tile .n{position:relative;color:var(--muted);font-size:.8rem}
+.tile.pos .v{color:var(--good);text-shadow:0 0 24px rgba(94,234,212,.35)}.tile.neg .v{color:var(--bad)}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.lg{grid-template-columns:1fr}}
+.lg h3{margin:0 0 8px;font-size:1rem;display:flex;justify-content:space-between;align-items:baseline}
+.lg h3 span{font-size:.8rem;color:var(--muted);font-weight:500}
+.lg ul{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.15)}
+.lg li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:.88rem}
+.lg li:first-child{border-top:0}.lg li small{color:var(--muted)}
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(139,108,255,.1),transparent 30%)}
+.card>*{position:relative}
+.card .tiles{margin-bottom:14px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chart-head h2{margin:0}
+.chart{position:relative;overflow:hidden}svg{display:block;width:100%;height:auto}
+.grid line{stroke:rgba(255,255,255,.06)}.axis text{fill:var(--dim);font:12px var(--body)}
+svg path[fill="var(--bar)"],svg rect[fill="var(--bar)"]{filter:drop-shadow(0 0 10px rgba(164,139,255,.7))}
+svg rect[fill="var(--bar2)"]{filter:drop-shadow(0 0 8px rgba(34,211,238,.55))}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+.tip{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;background:#14122a;border:1px solid rgba(196,181,253,.35);color:#fff;font-size:.82rem;padding:6px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .1s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+tbody tr{transition:background .2s}tbody tr:hover{background:rgba(139,108,255,.07)}
+td.r,th.r{text-align:right}
+.note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+.msg{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(14px)}
+details summary{cursor:pointer;font-weight:600;color:#c4b5fd}
+code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.rv{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.rv-avg{display:flex;flex-direction:column;align-items:center;min-width:100px}.rv-avg b{font:700 3rem/1 var(--display);color:var(--gold);text-shadow:0 0 30px rgba(251,191,36,.4)}
+.rv-s{color:var(--gold);letter-spacing:1px}.rv-bars{flex:1;min-width:180px}.rv-row{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}.rv-bar{flex:1;height:8px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden}.rv-bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);box-shadow:0 0 10px rgba(251,191,36,.5)}
+.rv-list{list-style:none;padding:0;margin:0}.rv-list li{border-top:1px solid var(--line);padding:12px 0}.rv-list p{margin:4px 0 0}
+.rv-act{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.85rem}.rv-act button{font:600 .82rem var(--body);border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:5px 13px;cursor:pointer;color:var(--muted)}.rv-act .rv-ok{background:linear-gradient(90deg,#0d9488,#5eead4);border-color:transparent;color:#03201c}.rv-on{color:var(--good);font-weight:600}
+@media(max-width:1000px){.today{grid-template-columns:1fr 1fr}.today .tile:nth-child(1){grid-column:1/-1}.today .tile:last-child:nth-child(even){grid-column:1/-1}}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .v{font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/stats/">EssayWiz <i>control room</i></a><span class="live off" id="live"><i></i><span id="liveTxt">Offline</span></span></header>
+<main>
+  <div class="install" id="install" hidden></div>
+  <div class="install">Preview with sample numbers</div>
+  <h1>Audience, revenue <i>&amp; cost</i></h1>
+  <p class="sub" id="asof">Loading…</p>
+  <div class="bar-row">
+    <div class="seg" role="group" aria-label="Time range">
+      <button data-days="7">7 days</button><button data-days="30" aria-pressed="true">30 days</button><button data-days="90">90 days</button>
+    </div>
+    <button class="seg" id="reload" style="padding:7px 13px;font:600 .88rem var(--body);cursor:pointer;color:var(--muted)">Refresh</button>
+  </div>
+  <div id="out"></div>
+</main>
+<script>
+/* PREVIEW ONLY: sample numbers so the layout can be checked without signing in. Not for the live site. */
+(function(){ const MOCK = {"days":30,"since":"2026-11-30T00:00:00.000Z","generatedAt":"2026-12-29T03:09:36.226Z","summary":{"users":24,"newUsers":24,"returningUsers":0,"activeToday":2,"totalUsers":24,"visitors":531,"views":1060,"visitorsToday":9,"viewsToday":23,"visitsSince":"2026-12-29T03:09:36.183Z","checks":40,"failed":0,"limitHits":0,"words":6000,"searches":0,"proActive":0,"proSignups":0,"subscriptionsKnown":0,"subStatus":{},"subList":[],"gross":0,"fees":0,"net":0,"currency":"USD","aiCost":0.16,"claudeCost":0.1,"detectorCost":0.06,"ownerAiCost":0,"costPerCheck":0.004,"fixedMonthly":0,"fixed":0,"profit":-0.16},"daily":[{"day":"2026-11-30","users":1,"newUsers":1,"returning":0,"checks":1,"visitors":15,"views":36,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-01","users":2,"newUsers":2,"returning":0,"checks":2,"visitors":21,"views":41,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-02","users":1,"newUsers":1,"returning":0,"checks":1,"visitors":12,"views":22,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-03","users":2,"newUsers":2,"returning":0,"checks":2,"visitors":15,"views":29,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-04","users":0,"newUsers":0,"returning":0,"checks":0,"visitors":23,"views":40,"cost":0,"claude":0,"detector":0,"revenue":0},{"day":"2026-12-05","users":2,"newUsers":2,"returning":0,"checks":2,"visitors":11,"views":20,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-06","users":1,"newUsers":1,"returning":0,"checks":1,"visitors":25,"views":50,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-07","users":2,"newUsers":2,"returning":0,"checks":2,"visitors":11,"views":25,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-08","users":2,"newUsers":2,"returning":0,"checks":2,"visitors":15,"views":30,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-09","users":1,"newUsers":0,"returning":1,"checks":1,"visitors":18,"views":35,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-10","users":2,"newUsers":2,"returning":0,"checks":2,"visitors":20,"views":47,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-11","users":1,"newUsers":0,"returning":1,"checks":1,"visitors":12,"views":21,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-12","users":0,"newUsers":0,"returning":0,"checks":0,"visitors":21,"views":47,"cost":0,"claude":0,"detector":0,"revenue":0},{"day":"2026-12-13","users":2,"newUsers":1,"returning":1,"checks":2,"visitors":20,"views":41,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-14","users":1,"newUsers":1,"returning":0,"checks":1,"visitors":11,"views":25,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-15","users":1,"newUsers":0,"returning":1,"checks":1,"visitors":19,"views":39,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-16","users":0,"newUsers":0,"returning":0,"checks":0,"visitors":21,"views":42,"cost":0,"claude":0,"detector":0,"revenue":0},{"day":"2026-12-17","users":2,"newUsers":1,"returning":1,"checks":2,"visitors":24,"views":46,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-18","users":0,"newUsers":0,"returning":0,"checks":0,"visitors":15,"views":30,"cost":0,"claude":0,"detector":0,"revenue":0},{"day":"2026-12-19","users":1,"newUsers":1,"returning":0,"checks":1,"visitors":21,"views":41,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-20","users":2,"newUsers":1,"returning":1,"checks":2,"visitors":14,"views":23,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-21","users":1,"newUsers":0,"returning":1,"checks":1,"visitors":20,"views":38,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-22","users":2,"newUsers":1,"returning":1,"checks":2,"visitors":17,"views":35,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-23","users":2,"newUsers":1,"returning":1,"checks":2,"visitors":21,"views":41,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-24","users":0,"newUsers":0,"returning":0,"checks":0,"visitors":20,"views":43,"cost":0,"claude":0,"detector":0,"revenue":0},{"day":"2026-12-25","users":2,"newUsers":0,"returning":2,"checks":2,"visitors":21,"views":39,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-26","users":1,"newUsers":0,"returning":1,"checks":1,"visitors":12,"views":23,"cost":0.004,"claude":0.0025,"detector":0.0015,"revenue":0},{"day":"2026-12-27","users":2,"newUsers":0,"returning":2,"checks":2,"visitors":24,"views":49,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-28","users":2,"newUsers":0,"returning":2,"checks":2,"visitors":23,"views":39,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0},{"day":"2026-12-29","users":2,"newUsers":2,"returning":0,"checks":2,"visitors":9,"views":23,"cost":0.008,"claude":0.005,"detector":0.003,"revenue":0}],"logins":{"new":[{"day":"2026-12-29","at":"2026-12-29T03:09:36.183Z","user":"u0","plan":"free","checks":1},{"day":"2026-12-29","at":"2026-12-29T03:09:36.183Z","user":"u1","plan":"free","checks":1},{"day":"2026-12-23","at":null,"user":"u18","plan":"free","checks":0},{"day":"2026-12-22","at":null,"user":"u21","plan":"free","checks":0},{"day":"2026-12-20","at":null,"user":"u2","plan":"free","checks":0},{"day":"2026-12-19","at":null,"user":"u5","plan":"free","checks":0},{"day":"2026-12-17","at":null,"user":"u11","plan":"free","checks":0},{"day":"2026-12-14","at":null,"user":"u20","plan":"free","checks":0},{"day":"2026-12-13","at":null,"user":"u24","plan":"free","checks":0},{"day":"2026-12-10","at":null,"user":"u7","plan":"free","checks":0},{"day":"2026-12-10","at":null,"user":"u8","plan":"free","checks":0},{"day":"2026-12-08","at":null,"user":"u13","plan":"free","checks":0},{"day":"2026-12-08","at":null,"user":"u14","plan":"free","checks":0},{"day":"2026-12-07","at":null,"user":"u16","plan":"free","checks":0},{"day":"2026-12-07","at":null,"user":"u17","plan":"free","checks":0},{"day":"2026-12-06","at":null,"user":"u19","plan":"free","checks":0},{"day":"2026-12-05","at":null,"user":"u22","plan":"free","checks":0},{"day":"2026-12-05","at":null,"user":"u23","plan":"free","checks":0},{"day":"2026-12-03","at":null,"user":"u3","plan":"free","checks":0},{"day":"2026-12-03","at":null,"user":"u4","plan":"free","checks":0},{"day":"2026-12-02","at":null,"user":"u6","plan":"free","checks":0},{"day":"2026-12-01","at":null,"user":"u9","plan":"free","checks":0},{"day":"2026-12-01","at":null,"user":"u10","plan":"free","checks":0},{"day":"2026-11-30","at":null,"user":"u12","plan":"free","checks":0}],"returning":[{"day":"2026-12-28","at":null,"user":"u3","plan":"free","checks":0},{"day":"2026-12-28","at":null,"user":"u4","plan":"free","checks":0},{"day":"2026-12-27","at":null,"user":"u6","plan":"free","checks":0},{"day":"2026-12-27","at":null,"user":"u7","plan":"free","checks":0},{"day":"2026-12-26","at":null,"user":"u9","plan":"free","checks":0},{"day":"2026-12-25","at":null,"user":"u12","plan":"free","checks":0},{"day":"2026-12-25","at":null,"user":"u13","plan":"free","checks":0},{"day":"2026-12-23","at":null,"user":"u19","plan":"free","checks":0},{"day":"2026-12-22","at":null,"user":"u22","plan":"free","checks":0},{"day":"2026-12-21","at":null,"user":"u24","plan":"free","checks":0},{"day":"2026-12-20","at":null,"user":"u3","plan":"free","checks":0},{"day":"2026-12-17","at":null,"user":"u12","plan":"free","checks":0},{"day":"2026-12-15","at":null,"user":"u17","plan":"free","checks":0},{"day":"2026-12-13","at":null,"user":"u23","plan":"free","checks":0},{"day":"2026-12-11","at":null,"user":"u4","plan":"free","checks":0},{"day":"2026-12-09","at":null,"user":"u10","plan":"free","checks":0}]},"pages":[{"path":"/","views":347},{"path":"/grammar-checker/","views":130},{"path":"/premium/","views":127},{"path":"/blog/how-to-cite-in-mla-9/","views":120},{"path":"/blog/how-to-write-a-body-paragraph/","views":119},{"path":"/essay-checker/","views":116},{"path":"/ai-detector/","views":101}],"tools":[{"tool":"analyze","checks":40,"words":6000,"cost":0.16,"avgCost":0.004}],"billing":false,"razorpay":false,"inr":null,"reviews":{"count":0,"average":0,"stars":[{"stars":5,"count":0},{"stars":4,"count":0},{"stars":3,"count":0},{"stars":2,"count":0},{"stars":1,"count":0}],"approved":0,"latest":[]}}; const real = window.fetch;
+  try { localStorage.setItem("sr_tok", "x.eyJleHAiOiA0MTAyNDQ0ODAwfQ.y"); } catch {}
+  window.fetch = (u, o) => { u = String(u);
+    if (u.startsWith("/api/stats")) { MOCK.generatedAt = new Date().toISOString(); return Promise.resolve(new Response(JSON.stringify(MOCK), { status: 200 })); }
+    if (u.startsWith("/api/config")) return Promise.resolve(new Response("{}", { status: 200 }));
+    return real(u, o); };
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+let days = 30, data = null, metric = "visitors";
+const usd = (x, d = 2) => (x < 0 ? "−$" : "$") + Math.abs(x).toFixed(d);
+const n = x => Number(x || 0).toLocaleString();
+const inr = x => (x < 0 ? "−₹" : "₹") + Math.abs(Number(x || 0)).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const TOOL_NAMES = { analyze: "AI Detector / Essay Check", humanize: "Humanizer", plagiarism: "Plagiarism", review: "Grammar", rewrite: "Paraphraser", cite: "Citations", original: "Rewrite (original)" };
+
+function token() {
+  try {
+    const t = localStorage.getItem("sr_tok"); if (!t) return null;
+    const p = JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return p.exp * 1000 > Date.now() + 30000 ? t : null;
+  } catch { return null; }
+}
+function message(html) { $("out").innerHTML = `<div class="msg">${html}</div>`; $("asof").textContent = ""; setLive(false); }
+
+/* Google sign-in right here, so the home-screen app works on its own. Google tokens last an hour;
+   with auto-select, Google quietly signs you back in when it runs out. */
+const gsi = { id: null, ready: false };
+function loadScript(src){ return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = bad; document.head.append(s); }); }
+async function initSignIn(){
+  try { gsi.id = (await fetch("/api/config").then(r => r.json())).googleClientId; } catch {}
+  if (!gsi.id) return;
+  await loadScript("https://accounts.google.com/gsi/client");
+  google.accounts.id.initialize({ client_id: gsi.id, auto_select: true, use_fedcm_for_prompt: true, cancel_on_tap_outside: false,
+    callback: r => { try { localStorage.setItem("sr_tok", r.credential); } catch {} load(); } });
+  gsi.ready = true;
+}
+function askSignIn(text){
+  message(`${text}<div id="gbtn"></div>`);
+  if (!gsi.ready) return;
+  google.accounts.id.renderButton($("gbtn"), { theme: "filled_blue", size: "large", text: "signin_with", shape: "pill" });
+  google.accounts.id.prompt();
+}
+function setLive(on){ $("live").className = on ? "live" : "live off"; $("liveTxt").textContent = on ? "Live" : "Offline"; }
+
+let loading = false, lastOk = 0;
+async function load(quiet) {
+  if (loading) return; const t = token();
+  if (!t) { if (gsi.ready && quiet && data) { google.accounts.id.prompt(); return; } return askSignIn("Sign in with your owner Google account to see your stats."); }
+  loading = true; if (!quiet) $("asof").textContent = "Loading…";
+  try { await fetchStats(t); } finally { loading = false; }
+}
+async function fetchStats(t) {
+  try {
+    const r = await fetch("/api/stats", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + t }, body: JSON.stringify({ days }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) { try { localStorage.removeItem("sr_tok"); } catch {} return askSignIn("Your sign-in expired. Sign in again to keep the stats live."); }
+    if (r.status === 403) return message("This page is only for the site owner.");
+    if (!r.ok) return message("Couldn't load stats (" + esc(d.code || r.status) + "). Try again in a minute.");
+    if (d.code === "no_database") return message("Connect the Supabase database (SUPABASE_URL and SUPABASE_SECRET_KEY in Vercel) and run <code>supabase/schema.sql</code> to start tracking.");
+    try { localStorage.setItem("ew_owner", "1"); } catch {}
+    data = d; lastOk = Date.now(); render(); setLive(true); if (!counted) { counted = true; document.querySelectorAll(".tile .v").forEach(countUp); }
+  } catch (e) { if (data) { setLive(false); $("asof").textContent = "No connection. Showing the last numbers; retrying…"; } else message("Couldn't reach the server. Check your connection and refresh."); }
+}
+
+function tile(k, v, note, cls = "") { return `<div class="tile ${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${note}</div></div>`; }
+
+let counted = false;
+function countUp(el) {
+  const t = el.textContent, m = t.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);
+  if (!m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const end = parseFloat(m[2].replace(/,/g, "")), dec = (m[2].split(".")[1] || "").length, t0 = performance.now();
+  const f = now => { const k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3); el.textContent = m[1] + (end * e).toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3]; if (k < 1) requestAnimationFrame(f); else el.textContent = t; };
+  requestAnimationFrame(f);
+}
+function render() {
+  const s = data.summary;
+  $("asof").textContent = `Updated ${new Date(data.generatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} · refreshes every minute · your own visits aren't counted`;
+  const profitCls = s.profit > 0 ? "pos" : s.profit < 0 ? "neg" : "";
+  const conv = s.users ? (s.proActive / s.users * 100).toFixed(1) + "% of users" : "no users yet";
+  const td = data.daily[data.daily.length - 1] || {};
+  $("out").innerHTML = `
+    <h2>Today</h2>
+    <div class="today">
+      ${tile("Users", n(td.users), `${n(td.newUsers)} new · ${n(td.returning || 0)} returning`)}
+      ${tile("Visitors", n(td.visitors), `${n(td.views)} page view${td.views === 1 ? "" : "s"} · anyone who opened the site`)}
+      ${tile("Checks", n(td.checks), `${usd(td.claude || 0, 3)} Claude · ${usd(td.detector || 0, 3)} Sapling`)}
+      ${tile("Revenue", usd(td.revenue || 0), "after fees", (td.revenue || 0) > 0 ? "pos" : "")}
+    </div>
+    <h2>Last ${data.days} days</h2>
+    <div class="tiles">
+      ${tile("Visitors", n(s.visitors), `${n(s.views)} page views · ${n(s.visitorsToday)} today`)}
+      ${tile("Users", n(s.users), `${n(s.activeToday)} today · ${s.visitors ? Math.round(s.users / s.visitors * 100) + "% of visitors" : "signed in"}`)}
+      ${tile("New users", n(s.newUsers), "first visit in this period")}
+      ${tile("Returning users", n(s.returningUsers || 0), s.users ? `${Math.round((s.returningUsers || 0) / s.users * 100)}% came back from before` : "used EssayWiz before this period")}
+      ${tile("Checks run", n(s.checks), `${n(s.words)} words · ${n(s.limitHits)} hit a free limit`)}
+      ${tile("Pro members", n(s.proActive), `${conv} · ${n(s.proSignups)} sign-ups`)}
+      ${tile("Revenue (after fees)", usd(s.net), (data.billing || data.razorpay) ? `${usd(s.gross)} paid − ${usd(s.fees)} fees · PayPal + India` : "PayPal and Razorpay not connected")}
+      ${tile("Claude cost", usd(s.claudeCost || 0, (s.claudeCost || 0) < 1 ? 4 : 2), `${usd(s.costPerCheck, 4)} per check (all AI) · ${usd(s.ownerAiCost, 4)} from your own tests`)}
+      ${tile("Sapling cost (AI detector)", usd(s.detectorCost || 0, (s.detectorCost || 0) < 1 ? 4 : 2), "outside AI detector, paid per check")}
+      ${tile("Fixed costs", usd(s.fixed), s.fixedMonthly ? `${usd(s.fixedMonthly)}/month, prorated` : "set FIXED_MONTHLY_COSTS_USD")}
+      ${tile("Profit", usd(s.profit), "revenue − Claude − Sapling − fixed costs", profitCls)}
+      ${tile("All-time users", n(s.totalUsers), "since tracking started")}
+    </div>
+    <div class="card">
+      <div class="chart-head"><h2 id="chartTitle"></h2>
+        <div class="seg" role="group" aria-label="Chart metric">
+          <button data-m="visitors">Visitors</button><button data-m="users">Users</button><button data-m="checks">Checks</button><button data-m="cost">AI cost</button><button data-m="revenue">Revenue</button>
+        </div></div>
+      <div class="chart" id="chart"></div>
+    </div>
+    ${pagesCard()}
+    ${indiaCard()}
+    ${reviewsCard()}
+    <div class="card"><h2>By tool</h2><div class="tbl">${toolTable()}</div></div>
+    <div class="card"><details><summary>Daily numbers (table)</summary><div class="tbl">${dailyTable()}</div></details>
+      <p class="note">Claude cost is estimated from the tokens each request used and Anthropic's published prices; your Anthropic Console shows the exact bill. Sapling cost is estimated at $0.005 per 1,000 characters; your Sapling dashboard shows the exact bill. Revenue comes straight from PayPal and Razorpay; rupee payments are added to the USD totals at ₹${data.inr ? data.inr.rate : 88} = $1 (set INR_PER_USD to change it). Numbers start from when tracking was switched on.</p></div>`;
+  document.querySelectorAll("[data-m]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.m === metric); b.onclick = () => { metric = b.dataset.m; render(); }; });
+  drawChart();
+  document.querySelectorAll("[data-rv]").forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = "Saving…";
+    try {
+      const r = await fetch("/api/reviews", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + token() }, body: JSON.stringify({ action: b.dataset.a, id: +b.dataset.rv }) });
+      if (!r.ok) throw 0; load(true);
+    } catch { b.disabled = false; b.textContent = "Try again"; }
+  });
+}
+
+function pagesCard() {
+  const P = data.pages || [];
+  const since = data.summary.visitsSince ? new Date(data.summary.visitsSince).toLocaleDateString([], { month: "short", day: "numeric" }) : null;
+  const rows = P.length ? `<table><thead><tr><th>Page</th><th class="r">Views</th></tr></thead><tbody>${P.map(p => `<tr><td>${esc(p.path)}</td><td class="r">${n(p.views)}</td></tr>`).join("")}</tbody></table>` : `<p class="note">No visits counted yet. They start showing as soon as people open essaywiz.app.</p>`;
+  return `<div class="card"><h2>Top pages</h2><div class="tbl">${rows}</div>
+    <p class="note">Visitors are counted by EssayWiz itself${since ? ` since ${since}` : ""}: anyone who opens a page, signed in or not. Your own visits, bots and previews aren't counted, and no names, emails or IP addresses are kept. Vercel Analytics can show slightly different numbers, because each blocks different bots and ad blockers.</p></div>`;
+}
+function indiaCard() {
+  const I = data.inr;
+  if (!I) return `<div class="card"><h2>India payments (Razorpay)</h2><p class="note">Razorpay isn't connected (RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Vercel).</p></div>`;
+  const when = t => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const st = p => p.status === "captured" ? (p.refunded ? `<span style="color:var(--bad)">Part refunded</span>` : `<span style="color:var(--good)">Paid</span>`) : p.status === "refunded" ? `<span style="color:var(--bad)">Refunded</span>` : p.status === "failed" ? `<span class="note">Failed</span>` : esc(p.status);
+  const rows = I.list.length ? `<table><thead><tr><th>When</th><th>Plan</th><th>Paid with</th><th class="r">Amount</th><th class="r">Razorpay fee</th><th class="r">You get</th><th>Status</th></tr></thead><tbody>${
+    I.list.map(p => `<tr><td>${when(p.time)}</td><td>${p.period === "year" ? "1 year" : "1 month"}</td><td>${esc(p.method)}</td><td class="r">${inr(p.amount)}</td><td class="r">${p.fee ? inr(p.fee) : "–"}</td><td class="r">${p.net ? inr(p.net) : "–"}</td><td>${st(p)}</td></tr>`).join("")}</tbody></table>` : `<p class="note">No rupee payments in this period yet.</p>`;
+  return `<div class="card"><h2>India payments (Razorpay)</h2>
+    <div class="tiles">
+      ${tile("Rupee revenue (after fees)", inr(I.net), `≈ ${usd(I.netUsd)} · ${inr(I.gross)} paid${I.refunded ? ` − ${inr(I.refunded)} refunded` : ""}`, I.net > 0 ? "pos" : "")}
+      ${tile("Payments", n(I.payments), `${n(I.months)} monthly · ${n(I.years)} yearly`)}
+      ${tile("Razorpay fees", inr(I.fees), `includes ${inr(I.tax)} GST`)}
+      ${tile("Failed attempts", n(I.failed), "students who tried to pay but it didn't go through")}
+    </div>
+    ${I.error ? `<p class="note" style="color:var(--bad)">Couldn't read every payment from Razorpay just now; refresh in a minute.</p>` : ""}
+    <div class="tbl">${rows}</div>
+    <p class="note">Read straight from Razorpay, so a payment shows here even if the student closed the page before Pro switched on. Buyers' phone numbers, emails and UPI IDs aren't shown.</p></div>`;
+}
+function loginsCard() {
+  const L = data.logins; if (!L) return "";
+  const when = r => r.at ? new Date(r.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : new Date(r.day + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric" });
+  const list = rows => rows.length ? `<ul>${rows.map(r => `<li><span>${when(r)} · User ${esc(r.user)}</span><small>${r.plan === "pro" ? "Pro" : "Free"} · ${n(r.checks)} check${r.checks === 1 ? "" : "s"}</small></li>`).join("")}</ul>` : `<p class="note">None in this period.</p>`;
+  return `<div class="card"><h2>New and returning sign-ins</h2><div class="lg">
+    <div class="newc"><h3>New users <span>${n(L.new.length)} first visit${L.new.length === 1 ? "" : "s"}</span></h3>${list(L.new)}</div>
+    <div class="oldc"><h3>Returning users <span>${n(L.returning.length)} visit${L.returning.length === 1 ? "" : "s"}</span></h3>${list(L.returning)}</div>
+  </div><p class="note">One line per person per day. Users are shown by a short anonymous ID because EssayWiz doesn't store names or emails.</p></div>`;
+}
+function reviewsCard() {
+  const r = data.reviews; if (!r) return "";
+  if (!r.count) return `<div class="card"><h2>Reviews</h2><p class="note">No reviews yet. Users are asked for one after they use a tool.</p></div>`;
+  const star = k => "★".repeat(k) + "☆".repeat(5 - k);
+  const bars = r.stars.map(s => `<div class="rv-row"><span>${s.stars}★</span><div class="rv-bar"><i style="width:${r.count ? s.count / r.count * 100 : 0}%"></i></div><span>${s.count}</span></div>`).join("");
+  const list = r.latest.map(x => `<li><div><span class="rv-s">${star(x.stars)}</span> <span class="note">${new Date(x.at).toLocaleDateString()} · ${esc(TOOL_NAMES[{ check: "analyze", para: "rewrite", grammar: "review", plag: "plagiarism", ai: "analyze", human: "humanize", cite: "cite" }[x.tool]] || x.tool)}</span></div>${x.comment ? `<p>${esc(x.comment)}</p>` : ""}<div class="rv-act">${x.approved ? `<span class="rv-on">✓ On the website</span><button data-rv="${x.id}" data-a="hide">Hide</button>` : x.comment ? `<button class="rv-ok" data-rv="${x.id}" data-a="approve">Show on website</button>` : `<span class="note">No comment, so it isn't shown on the website</span>`}</div></li>`).join("");
+  return `<div class="card"><h2>Reviews</h2><div class="rv"><div class="rv-avg"><b>${r.average.toFixed(1)}</b><span class="rv-s">${star(Math.round(r.average))}</span><span class="note">${n(r.count)} review${r.count === 1 ? "" : "s"} · ${n(r.approved || 0)} on website</span></div><div class="rv-bars">${bars}</div></div><ul class="rv-list">${list}</ul></div>`;
+}
+function toolTable() {
+  if (!data.tools.length) return `<p class="note">No checks yet in this period.</p>`;
+  return `<table><thead><tr><th>Tool</th><th class="r">Checks</th><th class="r">Words</th><th class="r">AI cost</th><th class="r">Cost per check</th></tr></thead><tbody>${
+    data.tools.map(t => `<tr><td>${esc(TOOL_NAMES[t.tool] || t.tool)}</td><td class="r">${n(t.checks)}</td><td class="r">${n(t.words)}</td><td class="r">${usd(t.cost, 4)}</td><td class="r">${usd(t.avgCost, 4)}</td></tr>`).join("")}</tbody></table>`;
+}
+function dailyTable() {
+  return `<table><thead><tr><th>Day</th><th class="r">Visitors</th><th class="r">Views</th><th class="r">Users</th><th class="r">New</th><th class="r">Returning</th><th class="r">Checks</th><th class="r">Claude cost</th><th class="r">Sapling cost</th><th class="r">Revenue</th></tr></thead><tbody>${
+    data.daily.slice().reverse().map(d => `<tr><td>${d.day}</td><td class="r">${n(d.visitors)}</td><td class="r">${n(d.views)}</td><td class="r">${n(d.users)}</td><td class="r">${n(d.newUsers)}</td><td class="r">${n(d.returning || 0)}</td><td class="r">${n(d.checks)}</td><td class="r">${usd(d.claude || 0, 4)}</td><td class="r">${usd(d.detector || 0, 4)}</td><td class="r">${usd(d.revenue)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+function drawChart() {
+  const titles = { visitors: "Visitors per day (everyone who opened the site)", users: "Daily users: new and returning", checks: "Checks per day", cost: "AI cost per day: Claude + Sapling (USD)", revenue: "Revenue per day (USD, after fees)" };
+  $("chartTitle").textContent = titles[metric];
+  const rows = data.daily, vals = rows.map(d => d[metric]);
+  const money = metric === "cost" || metric === "revenue";
+  const fmt = v => money ? usd(v, v < 1 && v > 0 ? 3 : 2) : n(v);
+  const W = Math.max(320, Math.round($("chart").clientWidth || 960)), H = W < 600 ? 220 : 260, L = 48, R = 8, T = 10, B = 28, iw = W - L - R, ih = H - T - B;
+  const max = niceMax(Math.max(...vals)), step = iw / rows.length, bw = Math.max(2, Math.min(28, step - 2));
+  const y = v => T + ih - (v / max) * ih;
+  let g = `<g class="grid">`; for (let i = 0; i <= 4; i++) { const v = max * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`; } g += `</g><g class="axis">`;
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4; g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${money ? "$" + (+v.toFixed(3)) : +v.toFixed(1)}</text>`; }
+  const every = Math.ceil(rows.length / 8);
+  rows.forEach((d, i) => { if (i % every === 0 || (i === rows.length - 1 && i % every >= every / 2)) g += `<text x="${L + i * step + step / 2}" y="${H - 8}" text-anchor="middle">${d.day.slice(5)}</text>`; });
+  g += `</g>`;
+  let bars = "";
+  rows.forEach((d, i) => {
+    const v = d[metric], x = L + i * step + (step - bw) / 2, h = Math.max(0, (v / max) * ih), r = Math.min(4, bw / 2, h);
+    // Users: returning at the bottom (light), new on top (dark).
+    if (metric === "users" && h > 0) { const hr = Math.max(0, ((d.returning || 0) / max) * ih); if (hr > 0) bars += `<rect x="${x}" y="${T + ih - hr}" width="${bw}" height="${hr}" fill="var(--bar2)"/>`; if (h - hr > 0) bars += `<rect x="${x}" y="${T + ih - h}" width="${bw}" height="${h - hr}" rx="${Math.min(3, bw / 2)}" fill="var(--bar)"/>`; }
+    else if (h > 0) bars += `<path d="M${x},${T + ih} V${T + ih - h + r} Q${x},${T + ih - h} ${x + r},${T + ih - h} H${x + bw - r} Q${x + bw},${T + ih - h} ${x + bw},${T + ih - h + r} V${T + ih} Z" fill="var(--bar)"/>`;
+    bars += `<rect x="${L + i * step}" y="${T}" width="${step}" height="${ih}" fill="transparent" data-i="${i}"/>`;
+  });
+  const legend = metric === "users" ? `<div class="note" style="margin:0 0 6px"><span style="display:inline-block;width:10px;height:10px;background:var(--bar);border-radius:2px"></span> New &nbsp; <span style="display:inline-block;width:10px;height:10px;background:var(--bar2);border-radius:2px"></span> Returning</div>` : "";
+  $("chart").innerHTML = legend + `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${titles[metric]}">${g}<line x1="${L}" x2="${W - R}" y1="${T + ih}" y2="${T + ih}" stroke="rgba(255,255,255,.18)"/>${bars}</svg><div class="tip" id="tip"></div>`;
+  const svg = $("chart").querySelector("svg"), tip = $("tip");
+  svg.querySelectorAll("rect[data-i]").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      const d = rows[+el.dataset.i], box = $("chart").getBoundingClientRect();
+      tip.textContent = metric === "visitors" ? `${d.day}: ${n(d.visitors)} visitors, ${n(d.views)} page views` : metric === "users" ? `${d.day}: ${n(d.users)} users (${n(d.newUsers)} new, ${n(d.returning || 0)} returning)` : `${d.day}: ${fmt(d[metric])}`; tip.style.left = (e.clientX - box.left) + "px"; tip.style.top = (e.clientY - box.top) + "px"; tip.style.opacity = 1; tip.style.visibility = "visible";
+    });
+    el.addEventListener("mouseleave", () => { tip.style.opacity = 0; tip.style.visibility = "hidden"; });
+  });
+}
+
+document.querySelectorAll("[data-days]").forEach(b => b.onclick = () => {
+  days = +b.dataset.days; document.querySelectorAll("[data-days]").forEach(x => x.setAttribute("aria-pressed", x === b)); load();
+});
+$("reload").onclick = () => load();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => data && drawChart(), 150); });
+
+// Live: refresh every minute while the app is open, and right away when you come back to it.
+setInterval(() => { if (document.visibilityState === "visible") load(true); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - lastOk > 30000) load(true); });
+
+// "Add to Home Screen" tip, shown until the page is opened as an app.
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (!standalone) {
+  const ios = /iPhone|iPad/.test(navigator.userAgent);
+  $("install").innerHTML = ios ? "<b>Install on your iPhone:</b> tap the Share button in Safari, then <b>Add to Home Screen</b>." : "<b>Install on your phone:</b> open the browser menu (⋮), then <b>Add to Home screen</b> or <b>Install app</b>.";
+  $("install").hidden = false;
+}
+
+initSignIn().finally(() => load());
+</script>
+</body>
+</html>
