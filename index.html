@@ -219,6 +219,7 @@ apple-pay-button{--apple-pay-button-width:100%;--apple-pay-button-height:46px;--
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EssayWiz","url":"https://essaywiz.app/","logo":"https://essaywiz.app/icon-512.png","founder":{"@type":"Person","name":"Arush Deora"},"sameAs":["https://www.instagram.com/essaywiz.app/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EssayWiz","alternateName":"EssayWiz.app","url":"https://essaywiz.app/"}</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/visit.js"></script>
 </head>
 <body>
 <header class="top">
@@ -987,6 +988,7 @@ async function refreshBilling(){
   if (!signedIn()) return;
   try {
     const s = await api("/api/billing", { action: "status" }); bill.cfg = s; bill.enabled = !!s.enabled;
+    if (s.owner) { try { localStorage.setItem("ew_owner", "1"); } catch {} }   // the owner's own visits aren't counted (visit.js)
     if (s.enabled){ bill.pro = s.pro; bill.limit = s.freeWordLimit || 200; }
     renderPlan();
   } catch {}

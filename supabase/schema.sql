@@ -69,7 +69,7 @@ revoke all on training_stats from anon, authenticated;
 create table if not exists events (
   id          bigserial primary key,
   created_at  timestamptz not null default now(),
-  tool        text not null,                          -- analyze, write, humanize, plagiarism, billing
+  tool        text not null,                          -- analyze, write, humanize, plagiarism, billing, visit (a page view from /visit.js)
   mode        text,                                   -- e.g. paraphrase style, review, cite, pro_signup
   status      int,                                    -- HTTP status (402 = hit the free word limit)
   user_hash   text,

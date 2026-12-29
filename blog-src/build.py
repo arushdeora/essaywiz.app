@@ -51,6 +51,7 @@ def head(title, desc, url, ld):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/blog/blog.css?v=6">
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/visit.js"></script>
 <script defer src="/blog/blog.js?v=2"></script>
 </head>
 <body>

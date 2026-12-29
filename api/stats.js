@@ -34,8 +34,10 @@ export default async function handler(req, res) {
     const sinceISO = start.toISOString();
     const dayList = Array.from({ length: days }, (_, i) => new Date(start.getTime() + i * 864e5).toISOString().slice(0, 10));
 
-    const [events, active, subs, reviews] = await Promise.all([
-      selectAll("events", `select=created_at,tool,mode,status,user_hash,plan,words,cost_usd,searches,in_tokens,out_tokens,model&created_at=gte.${encodeURIComponent(sinceISO)}&order=created_at.asc`),
+    const [events, visits, active, subs, reviews] = await Promise.all([
+      selectAll("events", `select=created_at,tool,mode,status,user_hash,plan,words,cost_usd,searches,in_tokens,out_tokens,model&tool=neq.visit&created_at=gte.${encodeURIComponent(sinceISO)}&order=created_at.asc`),
+      // Site visits from /visit.js (see visit.js): anyone who opens essaywiz.app, signed in or not.
+      selectAll("events", `select=created_at,mode,user_hash&tool=eq.visit&created_at=gte.${encodeURIComponent(sinceISO)}&order=created_at.asc`, 200000),
       selectAll("active_days", "select=user_hash,day,plan&order=day.asc"),
       selectAll("subscriptions", "select=id,user_hash,created_at&order=created_at.desc", 500),
       selectAll("feedback", "select=id,created_at,tool,score,comment,kind&kind=in.(review,review_approved)&order=created_at.desc", 2000),
@@ -44,9 +46,19 @@ export default async function handler(req, res) {
     // Users: everyone except the owner. "New" = first day we ever saw them.
     const firstSeen = new Map();
     for (const a of active) if (a.plan !== "owner" && !firstSeen.has(a.user_hash)) firstSeen.set(a.user_hash, a.day);
-    const daily = Object.fromEntries(dayList.map(d => [d, { day: d, users: new Set(), newUsers: 0, checks: 0, cost: 0, claude: 0, detector: 0, revenue: 0 }]));
+    const daily = Object.fromEntries(dayList.map(d => [d, { day: d, users: new Set(), newUsers: 0, checks: 0, cost: 0, claude: 0, detector: 0, revenue: 0, visitors: new Set(), views: 0 }]));
     for (const a of active) if (a.plan !== "owner" && daily[a.day]) daily[a.day].users.add(a.user_hash);
     for (const [, d] of firstSeen) if (daily[d]) daily[d].newUsers++;
+
+    // Visitors: the visitor ID changes every day, so a period's total is the sum of each day's visitors
+    // (someone who comes on three days counts three times), the same way Vercel Analytics counts them.
+    const pages = {};
+    for (const v of visits) {
+      const d = daily[String(v.created_at).slice(0, 10)]; if (!d) continue;
+      d.visitors.add(v.user_hash); d.views++;
+      const path = v.mode || "/"; pages[path] = (pages[path] || 0) + 1;
+    }
+    const firstVisit = visits.length ? String(visits[0].created_at) : null;
 
     // Usage and Claude cost (the owner's own checks cost real money too, so they count toward cost).
     const tools = {};
@@ -144,20 +156,23 @@ export default async function handler(req, res) {
     logins.new.sort(byRecent); logins.returning.sort(byRecent);
     logins.new = logins.new.slice(0, 100); logins.returning = logins.returning.slice(0, 100);
     const today = daily[dayList[dayList.length - 1]];
+    const visitors = Object.values(daily).reduce((t, d) => t + d.visitors.size, 0);
 
     return res.status(200).json({
       days, since: sinceISO, generatedAt: now.toISOString(),
       summary: {
         users: allUsers.size, newUsers: Object.values(daily).reduce((n, d) => n + d.newUsers, 0), returningUsers,
         activeToday: today ? today.users.size : 0, totalUsers: firstSeen.size,
+        visitors, views: visits.length, visitorsToday: today ? today.visitors.size : 0, viewsToday: today ? today.views : 0, visitsSince: firstVisit,
         checks, failed, limitHits, words, searches,
         proActive, proSignups, subscriptionsKnown: subs.length, subStatus, subList,
         gross: round(gross), fees: round(fees), net: round(net), currency: [...currencies].join("/") || "USD",
         aiCost: round(aiCost, 4), claudeCost: round(claudeCost, 4), detectorCost: round(detectorCost, 4), ownerAiCost: round(ownerCost, 4), costPerCheck: checks ? round(aiCost / checks, 4) : 0,
         fixedMonthly, fixed: round(fixed), profit: round(net - aiCost - fixed),
       },
-      daily: dayList.map(d => ({ day: d, users: daily[d].users.size, newUsers: daily[d].newUsers, returning: Math.max(0, daily[d].users.size - daily[d].newUsers), checks: daily[d].checks, cost: round(daily[d].cost, 4), claude: round(daily[d].claude, 4), detector: round(daily[d].detector, 4), revenue: round(daily[d].revenue) })),
+      daily: dayList.map(d => ({ day: d, users: daily[d].users.size, newUsers: daily[d].newUsers, returning: Math.max(0, daily[d].users.size - daily[d].newUsers), checks: daily[d].checks, visitors: daily[d].visitors.size, views: daily[d].views, cost: round(daily[d].cost, 4), claude: round(daily[d].claude, 4), detector: round(daily[d].detector, 4), revenue: round(daily[d].revenue) })),
       logins,
+      pages: Object.entries(pages).map(([path, views]) => ({ path, views })).sort((a, b) => b.views - a.views).slice(0, 10),
       tools: Object.values(tools).map(t => ({ ...t, cost: round(t.cost, 4), avgCost: round(t.cost / t.checks, 4) })).sort((a, b) => b.checks - a.checks),
       billing: billingEnabled(), razorpay: razorpayEnabled(), inr,
       reviews: {
